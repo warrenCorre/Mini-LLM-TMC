@@ -8,12 +8,7 @@ This project is a small local TMC assistant. It is intentionally focused on only
 - Philosophy
 - Slogan
 
-It has two answer methods:
-
-1. It first looks for a verified answer in its TMC training data.
-2. If no verified answer matches, it can use a small character-level Transformer model as a fallback.
-
-The first method is what makes important TMC answers reliable, even when a person uses different wording.
+The chat assistant returns only verified answers from its approved TMC training data. If a question is outside its five-topic scope, it politely asks the user to stay on topic instead of generating an answer.
 
 ## What happens when the program runs
 
@@ -34,7 +29,7 @@ agent.py cleans and checks the wording
                  |
                  +--> Mentions TMC: explains the five-topic scope
                  |
-                 +--> Other prompt: uses the small trained model as a fallback
+        +--> Other prompt: politely asks the user to stay within the five supported topics
 ```
 
 When the project is trained, the flow is different:
@@ -68,9 +63,8 @@ agent.py and generate.py can load and use the new checkpoint
 | `clean_text(text)` | Removes unwanted carriage-return characters and prevents an empty reply. |
 | `type_out(text, delay)` | Prints an answer one character at a time to create the typing effect. |
 | `save_chat_log(...)` | Writes the current conversation to `chat_log.txt` when the user enters `/save`. |
-| `build_model_prompt(prompt)` | Adds `Question:` and `Answer:` labels when a fallback prompt needs the same style as the training data. |
 | `curated_answer(prompt)` | The main safety and reliability function. It identifies the user's intended TMC topic and returns the matching verified answer. |
-| `generate_response(prompt)` | Calls `curated_answer()` first. Only when no verified answer is available does it ask the neural model to generate text. |
+| `generate_response(prompt)` | Calls `curated_answer()` first. If no approved answer is available, it returns a polite scope-limit message. |
 
 ### How `curated_answer()` makes answers smarter
 
@@ -177,11 +171,9 @@ The word `prepare` tells the assistant to return the verified Mission answer.
 
 If someone asks about TMC but not one of the five supported topics, the assistant explains its scope rather than inventing information.
 
-### Fallback generation
+### Topic limit
 
-If a prompt does not match the verified knowledge base, `generate_response()` can call the neural model's `generate()` method.
-
-Because this is a very small character-level model, fallback output can be less reliable than verified answers. For official TMC information, add a clear question-and-answer entry to `data/train.txt` so the direct answer path is used.
+`agent.py` does not generate an answer for an unsupported topic. It responds with a reminder that it supports only TMC's Vision, Mission, Goal, Philosophy, and Slogan. This prevents the assistant from inventing answers outside its approved knowledge.
 
 ### Chat commands
 
@@ -194,9 +186,6 @@ Inside the chat program:
 | `/save` | Saves the chat to `chat_log.txt`. |
 | `/fast` | Makes the typing effect faster. |
 | `/slow` | Makes the typing effect slower. |
-| `/temp 0.8` | Changes the fallback model temperature. |
-
-Temperature affects only generated fallback text. It does not change verified answers.
 
 ## `train.py`: training a new checkpoint
 
