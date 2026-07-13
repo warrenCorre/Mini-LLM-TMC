@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sys
 import time
 import re
@@ -120,7 +120,7 @@ model.eval()
 # =========================
 # Interface
 # =========================
-print("\nTMC Mini LLM [Adaptive Semantic Brain - TRUE OFFLINE]")
+print("\nTMC Mini LLM")
 print("Commands: /exit, /clear, /save, /fast, /slow\n")
 
 chat_history = ""
