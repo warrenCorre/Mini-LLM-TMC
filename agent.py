@@ -87,6 +87,37 @@ def best_knowledge_match(text: str):
 
 def generate_response(prompt: str) -> str:
     normalized = normalize_for_matching(prompt)
+
+    uppercase_acronyms = {
+        acronym.lower()
+        for acronym in re.findall(r"\b[A-Z]{2,6}\b", prompt)
+        if acronym.lower() != "tmc"
+    }
+    label_match = re.search(
+        r"\b([a-z]{2,12})(?:'s)?\s+(vision|mission|goal|philosophy|slogan)\b",
+        normalized,
+    )
+    neutral_labels = {"what", "the", "our", "its", "your", "this", "their"}
+    other_labeled_institution = bool(
+        label_match
+        and label_match.group(1) not in neutral_labels
+        and label_match.group(1) not in {"tmc", "trinidad"}
+    )
+    mentions_other_school = any(
+        word in normalized.split()
+        for word in ("school", "college", "university")
+    ) and "tmc" not in normalized
+    if uppercase_acronyms or other_labeled_institution or mentions_other_school:
+        return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
+
+    short_prompt_terms = set(normalized.split())
+    supported_short_terms = {
+        "tmc", "vision", "mission", "goal", "philosophy", "slogan",
+        "model", "name", "called", "creator", "created", "made",
+    }
+    if len(short_prompt_terms) <= 2 and not short_prompt_terms.intersection(supported_short_terms):
+        return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
+
     is_asking_about_source = any(phrase in normalized for phrase in [
         "where is this line belong",
         "where does this line belong",
@@ -120,9 +151,9 @@ def generate_response(prompt: str) -> str:
         return KNOWLEDGE_BASE[kb_idx]["answer"]
 
     if "tmc" in normalized or "trinidad municipal college" in normalized or best_score > 0.30:
-        return f"I see you are asking about TMC. I can specifically provide verified information regarding: {TOPICS_STRING}. Could you please rephrase your question?"
+        return f"I see you are asking about TMC. I can specifically provide verified information regarding: Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Could you please rephrase your question?"
 
-    return f"I am a specialized TMC assistant. I can only answer questions regarding {TOPICS_STRING}. Please stay on topic."
+    return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
 
 # =========================
 # Device & Model Loading
@@ -147,7 +178,7 @@ model.eval()
 # =========================
 # Interface
 # =========================
-print("\nTMC Mini LLM")
+print("\nTMCminiGPT")
 print("Commands: /exit, /clear, /save, /fast, /slow\n")
 
 chat_history = ""
@@ -166,7 +197,9 @@ while True:
         break
     
     if not user_input: continue
-    if user_input.lower() == "/exit": break
+    if user_input.lower() == "/exit":
+        print("Agent: Goodbye.")
+        break
     if user_input.lower() == "/clear":
         chat_history = ""
         print("Agent: Memory cleared.")

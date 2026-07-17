@@ -1,12 +1,14 @@
 # TMC Mini LLM Code Guide
 
-`tmc-mini-llm` is a local, focused TMC assistant. Its approved knowledge is limited to five topics:
+`tmc-mini-llm` is a local, focused TMC assistant. Its approved knowledge is limited to five TMC principles plus two approved model-identity topics:
 
 - TMC Vision
 - TMC Mission
 - TMC Goal
 - TMC Philosophy
 - TMC Slogan
+- Model Identity
+- Model Creator
 
 It is designed to answer reworded questions and identify which topic an official quoted line belongs to. It does not use the small text-generation model to invent answers in the chat interface.
 
@@ -38,7 +40,7 @@ An embedding is a list of numbers that represents the meaning of text. This lets
 | File or folder | What it does |
 | --- | --- |
 | `agent.py` | Main chat program. It loads the local semantic model, searches the approved knowledge, handles quoted lines, and runs the chat loop. |
-| `data/train.txt` | Source of truth for the five approved TMC statements and their question examples. |
+| `data/train.txt` | Source of truth for the five approved TMC statements, model name, creator, and question examples. |
 | `train.py` | Trains the small MiniGPT character model from `data/train.txt` and saves its checkpoint. |
 | `model.py` | Defines the MiniGPT Transformer architecture used by training and `generate.py`. |
 | `generate.py` | A separate one-prompt character-generation tester. It is not the verified-answer path used by `agent.py`. |
@@ -127,7 +129,7 @@ Despite its name, this function does not generate new text. It chooses a verifie
 2. If a quote is present, extract the quoted text and match only that text. This prevents words such as “where does this belong?” from weakening the match.
 3. Return `That line belongs to the TMC Goal.` (or another topic) when a quote-source match is strong enough.
 4. For regular questions with a strong semantic match, return the exact approved answer.
-5. For weak or unrelated matches, show a scope reminder listing the five supported topics.
+5. For weak or unrelated matches, show a scope reminder listing the supported TMC and model-identity topics.
 
 ### Quote identification examples
 
@@ -143,12 +145,25 @@ The first two identify **TMC Goal**. The third identifies **TMC Philosophy**. Th
 
 ## Scope protection
 
-The assistant is intentionally limited to the five approved TMC topics. If it cannot find a strong approved match, it does not invent an answer. It responds with either:
+The assistant is intentionally limited to the five approved TMC topics plus the two approved model-identity topics. If it cannot find a strong approved match, it does not invent an answer. It responds with either:
 
 - a TMC-specific request to rephrase; or
-- a reminder to stay within the Vision, Mission, Goal, Philosophy, and Slogan scope.
+- a reminder to stay within the approved TMC principles or model-identity scope.
 
-This is a reliability feature, not a general-chat limitation by accident.
+### Institution-identity guard
+
+Before semantic matching, `agent.py` checks for another institution label. It rejects prompts such as `TPC vision`, `ABC mission`, or `Harvard University philosophy` instead of allowing their similarity to TMC wording to produce a false answer. The guard recognizes:
+
+- uppercase or lowercase short labels before a principle word;
+- explicit words such as `school`, `college`, or `university` when TMC is not mentioned.
+
+`TMC vision` remains valid and is matched normally.
+
+### Short-input guard
+
+Standalone unknown inputs are rejected before semantic matching. For example, `tpc`, `harvard`, and `mabini` receive a scope reminder instead of being guessed as TMC or model-identity questions. Supported short prompts such as `TMC vision`, `model name`, and `who created` remain eligible for matching.
+
+This is a reliability feature, not a general-chat limitation by accident. The assistant can also answer the two approved identity questions: its model name is `TMCminiGPT`, and its creator is `Warren Corre`.
 
 ## `train.py` and `model.py`
 
@@ -205,6 +220,19 @@ What is the vision of TMC?
 What future does TMC aspire to?
 where is this belong? "member of democratic society"
 What is 2 + 2?
+tpc
+harvard
+mabini
+model name
+who made you?
 ```
 
-Expected behavior: the first two return Vision, the third returns `TMC Goal`, and the fourth receives a scope reminder.
+Expected behavior:
+
+- The first two return Vision.
+- The third returns `TMC Goal`.
+- `What is 2 + 2?`, `tpc`, `harvard`, and `mabini` receive scope reminders.
+- `model name` returns `TMCminiGPT`.
+- `who made you?` returns `Warren Corre`.
+
+These tests cover normal semantic matching, quoted-line matching, unrelated questions, unknown short inputs, and model-identity questions.
