@@ -63,27 +63,54 @@ ALL_EMBEDDINGS = semantic_model.encode(ALL_TEXT_SAMPLES, convert_to_tensor=True)
 SUPPORTED_TOPICS = sorted(list(set([entry["topic"] for entry in KNOWLEDGE_BASE])))
 TOPICS_STRING = ", ".join(SUPPORTED_TOPICS)
 
+def normalize_for_matching(text: str) -> str:
+    """Normalize common spelling slips without changing the user's displayed text."""
+    corrections = {
+        "indivual": "individual",
+        "chld": "child",
+        "philosphy": "philosophy",
+        "proffesional": "professional",
+    }
+    normalized = text.lower()
+    for incorrect, correct in corrections.items():
+        normalized = re.sub(rf"\b{incorrect}\b", correct, normalized)
+    return normalized
+
+
+def best_knowledge_match(text: str):
+    """Find the closest approved question or answer for the supplied text."""
+    embedding = semantic_model.encode(normalize_for_matching(text), convert_to_tensor=True)
+    scores = util.cos_sim(embedding, ALL_EMBEDDINGS)[0]
+    index = torch.argmax(scores).item()
+    return SAMPLE_METADATA[index], scores[index].item()
+
+
 def generate_response(prompt: str) -> str:
-    prompt_embedding = semantic_model.encode(prompt, convert_to_tensor=True)
-    cosine_scores = util.cos_sim(prompt_embedding, ALL_EMBEDDINGS)[0]
-    best_idx = torch.argmax(cosine_scores).item()
-    best_score = cosine_scores[best_idx].item()
-    
-    meta = SAMPLE_METADATA[best_idx]
-    kb_idx = meta["index"]
-    match_type = meta["type"]
-    
-    normalized = prompt.lower()
+    normalized = normalize_for_matching(prompt)
     is_asking_about_source = any(phrase in normalized for phrase in [
-        "where is this line belong", 
-        "where does this line belong", 
-        "which part is this", 
-        "which section is this", 
-        "what topic is this", 
-        "where is this from"
+        "where is this line belong",
+        "where does this line belong",
+        "where is this belong",
+        "where does this belong",
+        "which part is this",
+        "which section is this",
+        "what topic is this",
+        "where is this from",
     ])
 
-    if is_asking_about_source and best_score > 0.40:
+    # For source questions, match the quoted line itself—not the surrounding
+    # question—so wording such as "where does this belong?" cannot dilute it.
+    quoted_parts = re.findall(r'["“](.*?)["”]', prompt)
+    is_asking_about_source = is_asking_about_source or (
+        bool(quoted_parts) and "where" in normalized and "belong" in normalized
+    )
+    lookup_text = quoted_parts[-1] if is_asking_about_source and quoted_parts else prompt
+    meta, best_score = best_knowledge_match(lookup_text)
+
+    kb_idx = meta["index"]
+    match_type = meta["type"]
+
+    if is_asking_about_source and best_score > 0.30:
         return f"That line belongs to the {KNOWLEDGE_BASE[kb_idx]['topic']}."
 
     if best_score > 0.60:

@@ -1,58 +1,50 @@
-Topic: TMC Overview
-Question: What is TMC?
-Answer: TMC stands for Trinidad Municipal College. Its identity is guided by its vision, mission, goal, philosophy, and slogan.
-
-Topic: TMC Overview
-Question: Tell me about TMC's identity.
-Answer: TMC is guided by a vision of becoming a model institution, a mission to build employable professionals, a goal of developing the whole individual, a philosophy that education is life and growth, and a commitment to public educational services second to none.
-
 Topic: TMC Vision
 Question: What is the vision of TMC?
-Answer: TMC envisions a model institution with fully developed academic and technical-vocational education, skilled manpower, and positive work attitudes anchored in leadership and professionalism. These values are essential in creating self-reliant citizens.
+Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
 Topic: TMC Vision
 Question: State the TMC vision.
 Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
 Topic: TMC Vision
-Question: What kind of institution does TMC aim to be?
-Answer: TMC aims to be a model institution with fully developed academic and technical-vocational education, skilled manpower, positive work attitudes, leadership, and professionalism.
+Question: What future does TMC aspire to?
+Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
 Topic: TMC Vision
-Question: What does TMC hope to achieve in the future?
-Answer: TMC hopes to be a model institution that develops academic and technical-vocational education, skilled manpower, leadership, professionalism, positive work attitudes, and self-reliant citizens.
+Question: What kind of institution does TMC aim to be?
+Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
 Topic: TMC Mission
 Question: What is the mission of TMC?
-Answer: To build well-trained, competent and employable professionals who will meet the demands of local and international workplaces.
+Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
 
 Topic: TMC Mission
 Question: State the TMC mission.
 Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
 
 Topic: TMC Mission
-Question: What does TMC seek to do?
-Answer: TMC seeks to build well-trained, competent, and employable professionals who can meet the demands of local and international workplaces.
+Question: What is the purpose of TMC?
+Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
 
 Topic: TMC Mission
-Question: How does TMC prepare its learners for work?
-Answer: TMC prepares learners by building well-trained, competent, and employable professionals for local and international workplaces.
+Question: How does TMC prepare learners for work?
+Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
 
 Topic: TMC Goal
 Question: What is the goal of TMC?
-Answer: TMC aims to develop the whole individual as a child of God and a member of a democratic society. It seeks graduates who are professionally competent, able to provide leadership and advance knowledge, well-trained in a vocation, practical, responsible, and obedient to the laws of God and government.
+Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
 Topic: TMC Goal
 Question: State the TMC goal.
 Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
 Topic: TMC Goal
-Question: What kind of individual does TMC want to develop?
-Answer: TMC wants to develop a whole individual who is professionally competent, a child of God, a responsible member of a democratic society, a leader, and someone trained in a vocation to help both self and others.
+Question: What are the objectives of TMC?
+Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
 Topic: TMC Goal
-Question: What are the objectives of TMC for its graduates?
-Answer: TMC wants its graduates to be professionally competent, able to provide leadership and advance knowledge, well-trained in a vocation, practical, responsible, and obedient to the laws of God and government.
+Question: What kind of person does TMC seek to develop?
+Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
 Topic: TMC Philosophy
 Question: What is the philosophy of TMC?
@@ -60,15 +52,15 @@ Answer: TMC adheres to the philosophy that education is life and growth guided b
 
 Topic: TMC Philosophy
 Question: State the TMC philosophy.
-Answer: Education is life and growth, guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism, and excellence.
+Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
 
 Topic: TMC Philosophy
 Question: What does TMC believe about education?
-Answer: TMC believes that education is life and growth, guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism, and excellence.
+Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
 
 Topic: TMC Philosophy
 Question: What values guide education at TMC?
-Answer: Education at TMC is guided by faith in God, love of fellowmen, competitiveness, professionalism, and excellence.
+Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
 
 Topic: TMC Slogan
 Question: What is the slogan of TMC?
