@@ -2,7 +2,7 @@ Topic: TMC Vision
 Question: What is the vision of TMC?
 Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
-Topic: TMC Vision
+Topic: TMC Visions
 Question: State the TMC vision.
 Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
@@ -14,8 +14,16 @@ Topic: TMC Vision
 Question: What kind of institution does TMC aim to be?
 Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
 
+Topic: TMC Vision
+Question: What is the Visions?
+Answer: A model institution with fully developed academic, technical-vocational education and skill of manpower with positive work attitudes anchored in the core values of leadership and professionalism essential in the creation of self-reliant citizens.
+
 Topic: TMC Mission
 Question: What is the mission of TMC?
+Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
+
+Topic: TMC Mission
+Question: What is the missions of TMC?
 Answer: To build well-trained, competent and employable professionals, who will meet the demands of the local and international work places.
 
 Topic: TMC Mission
@@ -35,6 +43,11 @@ Question: What is the goal of TMC?
 Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
 Topic: TMC Goal
+Question: What is the goals of TMC?
+Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
+
+
+Topic: TMC Goal
 Question: State the TMC goal.
 Answer: TMC aims at evolving a whole individual as a child of God and a member of a democratic society who is professionally competent that can provide leadership and advance knowledge, well-trained in a certain vocation not only to help himself but to help others, and practical yet responsible and obedient to the laws of God and to the laws of the government.
 
@@ -48,6 +61,14 @@ Answer: TMC aims at evolving a whole individual as a child of God and a member o
 
 Topic: TMC Philosophy
 Question: What is the philosophy of TMC?
+Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
+
+Topic: TMC Philosophy
+Question: What is the philosophies of TMC?
+Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
+
+Topic: TMC Philosophy
+Question: What is the philosophys of TMC?
 Answer: TMC adheres to the philosophy that education is life and growth guided by faith in God and love of fellowmen in an environment of competitiveness, professionalism and excellence.
 
 Topic: TMC Philosophy
@@ -68,6 +89,10 @@ Answer: TMC is committed to public educational services second to none.
 
 Topic: TMC Slogan
 Question: State the TMC slogan.
+Answer: TMC is committed to public educational services second to none.
+
+Topic: TMC Slogan
+Question: State the TMC slogans.
 Answer: TMC is committed to public educational services second to none.
 
 Topic: TMC Slogan
@@ -101,3 +126,111 @@ Answer: This model was created by Warren Corre.
 Topic: Model Creator
 Question: Who made TMCminiGPT?
 Answer: TMCminiGPT was made by Warren Corre.
+
+Topic: TMC History
+Question: What is the brief history of TMC?
+Answer: The vision to establish an affordable college in the Municipality of Trinidad took many years of trials, hardships, and collective efforts. The plan began in 1980, developed through Trinidad Institute of Technology and Trinidad Junior College, and Trinidad Junior College became Trinidad Municipal College in 1997.
+
+Topic: TMC History
+Question: When did the plan to establish a college in Trinidad begin?
+Answer: The plan began in 1980 when Mr. Paciano Petarco initiated the project of establishing a college institution in the town.
+
+Topic: TMC History
+Question: Who initiated the plan to establish a college in Trinidad?
+Answer: Mr. Paciano Petarco initiated the plan in 1980 and sought the help of Municipal Mayor Atty. Avelino N. Puracan.
+
+Topic: TMC History
+Question: What was Trinidad Institute of Technology?
+Answer: Trinidad Institute of Technology, or TIT, was a private vocational school established in Trinidad in 1980. It used the original Municipal Hall of Trinidad, inaugurated in 1957, and offered Typewriting, Stenography, Tailoring, and Bookkeeping.
+
+Topic: TMC History
+Question: What happened to Trinidad Institute of Technology?
+Answer: Trinidad Institute of Technology lasted for less than a semester before it closed.
+
+Topic: TMC History
+Question: When was Trinidad Junior College registered?
+Answer: Trinidad Junior College was recognized and registered with the Securities and Exchange Commission in 1985 under SEC No. 136393.
+
+Topic: TMC History
+Question: What did Trinidad Junior College initially offer?
+Answer: Trinidad Junior College initially offered a two-year Diploma in Applied Technology major in Electricity and Construction, a two-year Associate in Secretarial Administration, a two-year Automotive Mechanic Course, and a one-year General Clerical Course.
+
+Topic: TMC History
+Question: What happened on October 23, 1986?
+Answer: On October 23, 1986, the Municipality of Trinidad donated the land, building, and improvements to Trinidad Junior College.
+
+Topic: TMC History
+Question: When was a Bachelor of Arts degree approved?
+Answer: A Bachelor of Arts degree was approved by the Department of Education, Culture and Sports in 1993.
+
+Topic: TMC History
+Question: When did Trinidad Junior College become TMC?
+Answer: Trinidad Junior College became Trinidad Municipal College in 1997.
+
+Topic: TMC History
+Question: When was ownership and management transferred to the Local Government of Trinidad?
+Answer: The Incorporators transferred the ownership, management, and control of Trinidad Junior College to the Local Government of Trinidad on August 1, 2003.
+
+Topic: TMC History
+Question: Who led the Local Government during the 2003 transfer?
+Answer: The Local Government was led by Municipal Mayor Engr. Filadelfo A. Garcia, Vice Mayor Francisco U. Gonzales, and the Sangguniang Bayan Members during the 2003 transfer.
+
+Topic: TMC Recognition
+Question: How many students did TMC have before June 30, 2007?
+Answer: Before June 30, 2007, Trinidad Municipal College had a total enrollment of 510 students.
+
+Topic: TMC Recognition
+Question: When did TMC become a recipient of RA 10931?
+Answer: TMC became a recipient of RA 10931, the Universal Access to Quality Tertiary Education Act, in the second semester of academic year 2018-2019.
+
+Topic: TMC Recognition
+Question: When was TMC recognized by CHED as a Higher Education Institution?
+Answer: TMC was recognized by the Commission on Higher Education as a Higher Education Institution through Commission en banc Resolution No. 564-2020 dated August 18, 2020.
+
+Topic: TMC Enrollment
+Question: How many students did TMC have in the first semester of academic year 2022-2023?
+Answer: As of the first semester of academic year 2022-2023, Trinidad Municipal College had more than 7,000 students enrolled.
+
+Topic: TMC Programs
+Question: What CHED-authorized degree programs does TMC offer?
+Answer: TMC offers Bachelor of Science in Information Technology, Bachelor of Science in Office Administration, Bachelor of Arts in Political Science, Bachelor of Arts in Communication, Bachelor of Secondary Education major in English, Bachelor of Elementary Education, and Bachelor of Science in Criminology.
+
+Topic: TMC Programs
+Question: What TESDA programs does TMC offer?
+Answer: TMC offers Automotive Servicing NC-I, Shielded Metal Arc Welding NC-I, and Shielded Metal Arc Welding NC-II as TESDA-recognized programs.
+
+Topic: TMC Programs
+Question: What courses and programs does TMC offer?
+Answer: TMC offers CHED-authorized degree programs in Information Technology, Office Administration, Political Science, Communication, Secondary Education major in English, Elementary Education, and Criminology. It also offers TESDA-recognized programs in Automotive Servicing NC-I, Shielded Metal Arc Welding NC-I, and Shielded Metal Arc Welding NC-II.
+
+Topic: TMC Achievement
+Question: What was TMC's achievement in the June 2022 Licensure Examination for Criminologists?
+Answer: In the June 2022 Licensure Examination for Criminologists, TMC placed top 8 in the Philippines through Criminologist Crisiolo M. Langamen, Jr., a Batch 2021 graduate.
+
+Topic: TMC Access
+Question: Who does TMC welcome?
+Answer: TMC welcomes students from all walks of life regardless of socio-economic condition, disability, religion, race, or cultural background, provided they meet the admission requirements and retention policies.
+
+Topic: TMC Access
+Question: What kind of educational service does TMC provide?
+Answer: TMC is an LGU-managed institution that offers affordable public higher education and welcomes qualified students from all walks of life.
+
+Topic: TMC Overview
+Question: What is TMC?
+Answer: Trinidad Municipal College (TMC) is a local government-managed higher education institution in Trinidad, Bohol, Philippines. It is one of the fastest growing Higher Education Institutions in the province, offering free and affordable quality tertiary education through CHED-recognized degree programs and TESDA-registered technical-vocational courses.
+
+Topic: TMC Overview
+Question: What does TMC stand for?
+Answer: TMC stands for Trinidad Municipal College.
+
+Topic: TMC Overview
+Question: What is Trinidad Municipal College?
+Answer: Trinidad Municipal College, or TMC, is an LGU-managed higher education institution in Trinidad, Bohol, Philippines. It offers CHED-authorized degree programs and TESDA-recognized courses, providing accessible and quality education to students from all walks of life.
+
+Topic: TMC Overview
+Question: Where is TMC located?
+Answer: TMC is located in the Municipality of Trinidad, Bohol, Philippines.
+
+Topic: TMC Overview
+Question: What type of institution is TMC?
+Answer: TMC is a local government-managed Higher Education Institution (HEI) that offers free and affordable quality tertiary education through its CHED-authorized degree programs and TESDA-recognized technical-vocational programs.

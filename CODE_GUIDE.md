@@ -1,6 +1,6 @@
 # TMC Mini LLM Code Guide
 
-`tmc-mini-llm` is a local, focused TMC assistant. Its approved knowledge is limited to five TMC principles plus two approved model-identity topics:
+`tmc-mini-llm` is a local, focused TMC assistant. Its approved knowledge covers TMC principles, model identity, history, recognition, enrollment, programs, achievement, and access:
 
 - TMC Vision
 - TMC Mission
@@ -101,16 +101,19 @@ Embedding both fields matters:
 
 ### `normalize_for_matching(text)`
 
-This function lowercases text and corrects a few common spelling slips before semantic matching. Current corrections include:
+This function lowercases text and uses Python's `difflib.get_close_matches()` to correct small spelling mistakes before semantic matching. It compares words only against a bounded `KNOWN_TERMS` set containing approved TMC and model-identity vocabulary.
+
+Examples it can recognize include:
 
 | Typed text | Used for matching |
 | --- | --- |
+| `vison` | `vision` |
+| `mssion` | `mission` |
+| `phlsphy` | `philosophy` |
 | `indivual` | `individual` |
-| `chld` | `child` |
-| `philosphy` | `philosophy` |
 | `proffesional` | `professional` |
 
-The displayed user message is not changed. The corrected version is only used internally to improve matching.
+Words shorter than four characters and words that are not close enough to an approved term remain unchanged. This prevents unrelated names from being automatically rewritten. The displayed user message is never changed.
 
 ### `best_knowledge_match(text)`
 
@@ -145,7 +148,7 @@ The first two identify **TMC Goal**. The third identifies **TMC Philosophy**. Th
 
 ## Scope protection
 
-The assistant is intentionally limited to the five approved TMC topics plus the two approved model-identity topics. If it cannot find a strong approved match, it does not invent an answer. It responds with either:
+The assistant is intentionally limited to approved TMC information plus the two approved model-identity topics. If it cannot find a strong approved match, it does not invent an answer. It responds with either:
 
 - a TMC-specific request to rephrase; or
 - a reminder to stay within the approved TMC principles or model-identity scope.

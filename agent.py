@@ -2,6 +2,7 @@
 import sys
 import time
 import re
+from difflib import get_close_matches
 import torch
 from pathlib import Path
 from model import MiniGPT
@@ -63,18 +64,27 @@ ALL_EMBEDDINGS = semantic_model.encode(ALL_TEXT_SAMPLES, convert_to_tensor=True)
 SUPPORTED_TOPICS = sorted(list(set([entry["topic"] for entry in KNOWLEDGE_BASE])))
 TOPICS_STRING = ", ".join(SUPPORTED_TOPICS)
 
+KNOWN_TERMS = {
+    "vision", "mission", "goal", "philosophy", "slogan",
+    "individual", "child", "professional", "leadership",
+    "education", "workplaces", "employable", "competent",
+    "creator", "created", "model", "name", "called", "made",
+}
+
+
 def normalize_for_matching(text: str) -> str:
-    """Normalize common spelling slips without changing the user's displayed text."""
-    corrections = {
-        "indivual": "individual",
-        "chld": "child",
-        "philosphy": "philosophy",
-        "proffesional": "professional",
-    }
-    normalized = text.lower()
-    for incorrect, correct in corrections.items():
-        normalized = re.sub(rf"\b{incorrect}\b", correct, normalized)
-    return normalized
+    """Correct small typos only when they closely match an approved term."""
+    words = re.findall(r"[a-zA-Z]+", text.lower())
+    normalized_words = []
+
+    for word in words:
+        if len(word) >= 4:
+            match = get_close_matches(word, KNOWN_TERMS, n=1, cutoff=0.78)
+            normalized_words.append(match[0] if match else word)
+        else:
+            normalized_words.append(word)
+
+    return " ".join(normalized_words)
 
 
 def best_knowledge_match(text: str):
@@ -87,17 +97,107 @@ def best_knowledge_match(text: str):
 
 def generate_response(prompt: str) -> str:
     normalized = normalize_for_matching(prompt)
+    
+    # SMART FIX: Extract quoted text and detect "where belong" BEFORE any topic validation
+    quoted_parts = re.findall(r'[""](.*?)[""]', prompt)
+    has_quoted_text = bool(quoted_parts)
+    
+    # Check if this is a "where does this belong" type question with MORE flexible patterns
+    where_belong_patterns = [
+        r"where.*(?:belong|fit|locate|place|put|find|assign|classify|categorize)",
+        r"which.*(?:part|section|topic|category|area|group|division).*this",
+        r"what.*(?:part|section|topic|category|area|group|division).*this",
+        r"where.*(?:from|come from|originate)",
+        r"(?:locate|find|place|put)\s+this",
+        r"this.*(?:belongs?|fits?|go(?:es)?)\s+(?:to|in|under)",
+        r"(?:tell|show|inform)\s+me\s+where",
+        r"identify\s+(?:where|which|what)\s+.*belongs?",
+    ]
+    
+    # Check with normalized text for better matching
+    is_location_question = any(re.search(pattern, normalized) for pattern in where_belong_patterns)
+    
+    # Also check if there's quoted text with question-like structure
+    if has_quoted_text and not is_location_question:
+        # Check if the user seems to be asking about the quoted text
+        question_indicators = [
+            r"what\s+about",
+            r"where",
+            r"which",
+            r"how\s+about",
+            r"this\s+(?:one|line|text|sentence|phrase)",
+            r"(?:identify|classify|categorize|locate|find)",
+        ]
+        if any(re.search(pattern, normalized) for pattern in question_indicators):
+            is_location_question = True
+    
+    # If someone is asking where something belongs AND provided quoted text
+    if is_location_question and has_quoted_text:
+        quoted_text = quoted_parts[-1].strip()
+        quoted_lower = quoted_text.lower()
+        
+        # Normalize the quoted text for better matching
+        quoted_normalized = normalize_for_matching(quoted_text)
+        
+        # Search through ALL knowledge base entries
+        best_match = None
+        best_score = 0
+        
+        for entry in KNOWLEDGE_BASE:
+            # Check exact match in answers
+            if quoted_lower in entry["answer"].lower():
+                best_match = entry
+                best_score = 1.0
+                break
+            
+            # Check normalized match in answers
+            answer_normalized = normalize_for_matching(entry["answer"])
+            if quoted_normalized in answer_normalized:
+                if 0.9 > best_score:
+                    best_match = entry
+                    best_score = 0.9
+            
+            # Check word overlap for partial matches
+            quoted_words = set(quoted_normalized.split())
+            answer_words = set(answer_normalized.split())
+            overlap = len(quoted_words & answer_words) / len(quoted_words) if quoted_words else 0
+            if overlap > 0.7 and overlap > best_score:
+                best_match = entry
+                best_score = overlap
+        
+        if best_match and best_score > 0.6:
+            return f"That line belongs to the {best_match['topic']}."
+        
+        # If not found in answers, try questions
+        for entry in KNOWLEDGE_BASE:
+            if quoted_lower in entry["question"].lower():
+                best_match = entry
+                break
+        
+        if best_match:
+            return f"That line belongs to the {best_match['topic']}."
+        
+        # Use semantic search as final fallback
+        meta, semantic_score = best_knowledge_match(quoted_text)
+        if semantic_score > 0.25:
+            return f"That line most likely belongs to the {KNOWLEDGE_BASE[meta['index']]['topic']}."
+        else:
+            return "I couldn't find that exact text in TMC's information. Could you provide more context?"
 
+    # Rest of original validation logic...
     uppercase_acronyms = {
         acronym.lower()
         for acronym in re.findall(r"\b[A-Z]{2,6}\b", prompt)
         if acronym.lower() != "tmc"
     }
     label_match = re.search(
-        r"\b([a-z]{2,12})(?:'s)?\s+(vision|mission|goal|philosophy|slogan)\b",
+        r"\b([a-z]{2,12})(?:'s)?\s+(vision|mission|goal|philosophy|slogan|history|recognition|enrollment|programs?|achievement|access|courses?|admission)\b",
         normalized,
     )
-    neutral_labels = {"what", "the", "our", "its", "your", "this", "their"}
+    neutral_labels = {
+        "what", "the", "our", "its", "your", "this", "their",
+        "brief", "short", "complete", "early", "recent", "current",
+    }
     other_labeled_institution = bool(
         label_match
         and label_match.group(1) not in neutral_labels
@@ -108,7 +208,7 @@ def generate_response(prompt: str) -> str:
         for word in ("school", "college", "university")
     ) and "tmc" not in normalized
     if uppercase_acronyms or other_labeled_institution or mentions_other_school:
-        return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
+        return f"I am a specialized TMC assistant. I can only answer questions regarding {TOPICS_STRING}. Please stay on topic."
 
     short_prompt_terms = set(normalized.split())
     supported_short_terms = {
@@ -116,33 +216,16 @@ def generate_response(prompt: str) -> str:
         "model", "name", "called", "creator", "created", "made",
     }
     if len(short_prompt_terms) <= 2 and not short_prompt_terms.intersection(supported_short_terms):
-        return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
+        return f"I am a specialized TMC assistant. I can only answer questions regarding {TOPICS_STRING}. Please stay on topic."
 
-    is_asking_about_source = any(phrase in normalized for phrase in [
-        "where is this line belong",
-        "where does this line belong",
-        "where is this belong",
-        "where does this belong",
-        "which part is this",
-        "which section is this",
-        "what topic is this",
-        "where is this from",
-    ])
+    # Exact approved questions check
+    for entry in KNOWLEDGE_BASE:
+        if normalized.strip() == normalize_for_matching(entry["question"]).strip():
+            return entry["answer"]
 
-    # For source questions, match the quoted line itself—not the surrounding
-    # question—so wording such as "where does this belong?" cannot dilute it.
-    quoted_parts = re.findall(r'["“](.*?)["”]', prompt)
-    is_asking_about_source = is_asking_about_source or (
-        bool(quoted_parts) and "where" in normalized and "belong" in normalized
-    )
-    lookup_text = quoted_parts[-1] if is_asking_about_source and quoted_parts else prompt
-    meta, best_score = best_knowledge_match(lookup_text)
-
+    # Semantic matching for regular questions
+    meta, best_score = best_knowledge_match(prompt)
     kb_idx = meta["index"]
-    match_type = meta["type"]
-
-    if is_asking_about_source and best_score > 0.30:
-        return f"That line belongs to the {KNOWLEDGE_BASE[kb_idx]['topic']}."
 
     if best_score > 0.60:
         return KNOWLEDGE_BASE[kb_idx]["answer"]
@@ -151,9 +234,9 @@ def generate_response(prompt: str) -> str:
         return KNOWLEDGE_BASE[kb_idx]["answer"]
 
     if "tmc" in normalized or "trinidad municipal college" in normalized or best_score > 0.30:
-        return f"I see you are asking about TMC. I can specifically provide verified information regarding: Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Could you please rephrase your question?"
+        return f"I see you are asking about TMC. I can specifically provide verified information regarding: {TOPICS_STRING}. Could you please rephrase your question?"
 
-    return f"I am a specialized TMC assistant. I can only answer questions regarding Trinidad Municipal College, TMC Goal, TMC Mission, TMC Philosophy, TMC Slogan, TMC Vision. Please stay on topic."
+    return f"I am a specialized TMC assistant. I can only answer questions regarding {TOPICS_STRING}. Please stay on topic."
 
 # =========================
 # Device & Model Loading
